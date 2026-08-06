@@ -34,7 +34,7 @@ app.get('/', (req, res) => {
 
 // routes
 app.use('/api', analyzeRoute);
-app.use('/api', statsRoute);
+app.use('/', statsRoute);
 
 
 

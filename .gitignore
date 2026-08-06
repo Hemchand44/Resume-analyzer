@@ -1,0 +1,15 @@
+# Frontend
+client/node_modules
+client/dist
+client/.env
+
+# Backend
+server/node_modules
+server/.env
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db

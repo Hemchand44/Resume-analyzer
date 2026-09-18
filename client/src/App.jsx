@@ -31,11 +31,12 @@ export default function App() {
     formData.append("resume", resumeFile);
     formData.append("jobDescription", jdText);
     try {
+      
       const res = await axios.post(`${import.meta.env.VITE_API_URL || 'http://localhost:5000/api'}/analyze`, formData);
       setResult(res.data);
       setActiveSection("results"); 
     } catch (err) {
-      setError("Analysis fail ho gayi, dobara try karo.");
+      setError("Analysis fail. Try again.");
     } finally {
       setLoading(false);
     }
@@ -65,7 +66,7 @@ export default function App() {
       {activeSection === "about" && <AboutSection />}
 
       {loading && <LoadingScreen />}
-      
+
       {activeSection === "results" && result && (
         <ResultsPage result={result} onBack={() => setActiveSection("home")} />
       )}
